@@ -8,3 +8,22 @@ export const listIncidents = (_request: Request, response: Response): void => {
   });
 };
 
+export const getIncident = (
+  request: Request,
+  response: Response,
+  next: NextFunction
+): void => {
+  try {
+    const id = Number(request.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new AppError('El ID debe ser un entero positivo', 400);
+    }
+
+    response.status(200).json({
+      data: incidentService.getById(id),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
