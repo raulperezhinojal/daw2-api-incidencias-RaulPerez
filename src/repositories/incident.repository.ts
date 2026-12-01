@@ -17,3 +17,25 @@ const incidents: IIncident[] = [
     resolved: true,
   },
 ];
+
+let nextId = 3;
+
+export const incidentRepository = {
+  findAll(): IIncident[] {
+    return [...incidents];
+  },
+
+  create(input: CreateIncidentInput): IIncident {
+    const incident: IIncident = {
+      id: nextId,
+      title: input.title,
+      priority: input.priority,
+      resolved: false,
+    };
+
+    nextId += 1;
+    incidents.push(incident);
+
+    return incident;
+  },
+};
