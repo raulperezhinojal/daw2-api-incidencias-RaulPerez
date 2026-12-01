@@ -42,4 +42,14 @@ export const incidentRepository = {
   findById(id: number): IIncident | null {
     return incidents.find((incident) => incident.id === id) ?? null;
   },
+
+  findByTitle(title: string): IIncident | null {
+    const normalizedTitle = title.trim().toLowerCase();
+
+    return (
+      incidents.find(
+        (incident) => incident.title.toLowerCase() === normalizedTitle
+      ) ?? null
+    );
+  },
 };
