@@ -48,3 +48,24 @@ export const createIncident = (
     }
 
     const candidate = body as Record<string, unknown>;
+
+    if (
+      typeof candidate.title !== 'string' ||
+      candidate.title.trim() === '' ||
+      !isPriority(candidate.priority)
+    ) {
+      throw new AppError('title y priority no tienen valores válidos', 400);
+    }
+
+    const input: CreateIncidentInput = {
+      title: candidate.title.trim(),
+      priority: candidate.priority,
+    };
+
+    response.status(201).json({
+      data: incidentService.create(input),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
