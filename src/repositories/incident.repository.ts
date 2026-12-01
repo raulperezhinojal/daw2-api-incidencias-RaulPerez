@@ -38,4 +38,8 @@ export const incidentRepository = {
 
     return incident;
   },
+
+  findById(id: number): IIncident | null {
+    return incidents.find((incident) => incident.id === id) ?? null;
+  },
 };
