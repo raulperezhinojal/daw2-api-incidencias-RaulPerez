@@ -18,11 +18,22 @@ export const errorMiddleware: ErrorRequestHandler = (
     response.status(error.statusCode).json({
       error: error.message,
     });
+    return;
+  }
 
+  const expressError = error as ExpressError;
+
+  if (
+    error instanceof SyntaxError ||
+    expressError.type === "entity.parse.failed"
+  ) {
+    response.status(400).json({
+      error: "El JSON enviado no es válido",
+    });
     return;
   }
 
   response.status(500).json({
-    error: 'Error interno del servidor',
+    error: "Error interno del servidor",
   });
 };
