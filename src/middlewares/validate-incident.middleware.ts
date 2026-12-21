@@ -16,3 +16,19 @@ const incidentSchema = Joi.object({
 
       return value;
     })
+    .messages({
+      "any.required": "El título es obligatorio",
+      "string.empty": "El título no puede estar vacío",
+      "string.trim": "El título no puede tener espacios sobrantes",
+      "string.base": "El título debe ser un texto",
+    }),
+
+  priority: Joi.string()
+    .valid("low", "high")
+    .required()
+    .messages({
+      "any.required": "La prioridad es obligatoria",
+      "any.only": "La prioridad debe ser low o high",
+      "string.base": "La prioridad debe ser un texto",
+    }),
+}).required().unknown(false);
