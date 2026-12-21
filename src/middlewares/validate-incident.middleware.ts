@@ -32,3 +32,21 @@ const incidentSchema = Joi.object({
       "string.base": "La prioridad debe ser un texto",
     }),
 }).required().unknown(false);
+
+export const validateIncident = (
+  request: Request,
+  _response: Response,
+  next: NextFunction,
+): void => {
+  const { error, value } = incidentSchema.validate(request.body, {
+    abortEarly: false,
+  });
+
+  if (error !== undefined) {
+    next(new AppError(error.details[0].message, 400));
+    return;
+  }
+
+  request.body = value;
+  next();
+};
